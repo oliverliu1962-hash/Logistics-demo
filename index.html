@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<title>儲運營運整合指揮中心 · 概念示範</title>
+<meta name="claude:search" content="A Traditional Chinese concept demo of an operations control tower for a container storage and transport company. It has a live map of sites in northern, central and southern Taiwan, a container journey timeline, and working simulations of AI gate recognition, truck dispatch, data integration, carbon reports and network failover, plus a truck and bus maintenance planner and a driver phone app mock-up with gate booking, a QR pass, photo proof and signature on delivery. It opens with a short welcome note and also has a guided three-minute tour and a question-and-answer screen about the day's operations. All operating data is fictional.">
+<style>
+:root{--navy:#0f2742;--navy2:#173a5e;--teal:#0d8a7d;--teal-l:#e3f4f1;--amber:#c97a00;--red:#c0392b;--green:#1e8e4e;
+--bg:#f3f5f8;--card:#fff;--line:#dde3ea;--txt:#1c2733;--mut:#5f6f80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:16px 20px 0}
+header h1{margin:0;font-size:21px;letter-spacing:.5px}
+header .sub{color:#b9c8d8;font-size:13px;margin-top:2px}
+.demo-tag{display:inline-block;background:#ffcc66;color:#3a2a00;font-weight:700;font-size:12px;border-radius:12px;padding:2px 10px;margin-top:8px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;border:0;color:#c9d6e3;padding:10px 14px;font:inherit;font-weight:600;border-radius:10px 10px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,39,66,.05)}
+.card h2{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.mut{color:var(--mut);font-size:13.5px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:12.5px;color:var(--mut)}.kpi .v{font-size:24px;font-weight:800;color:var(--navy)}.kpi .s{font-size:12.5px}
+.up{color:var(--green)}.dn{color:var(--red)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#eef2f6;color:var(--navy)}.btn.warn{background:var(--red)}
+.btn:active{transform:scale(.98)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+label.ctl{display:block;margin:10px 0 2px;font-size:13.5px;font-weight:600}
+label.ctl b{float:right;color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal)}
+select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f6f8fb;color:var(--mut);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700}
+.t-ok{background:#dff3e7;color:#17663a}.t-warn{background:#fff1d6;color:#8a5300}.t-bad{background:#fde2df;color:#9b2a1f}.t-info{background:#e3ecf8;color:#1d4f8f}
+.note{background:#fff8e6;border:1px solid #f1d48f;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.assume{background:#f6f8fb;border:1px dashed #b8c4d2;border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.console{background:#0e1a26;color:#d9e6f2;border-radius:10px;padding:10px 12px;font:12.5px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:150px;max-height:230px;overflow:auto}
+.console .g{color:#7ee2a8}.console .y{color:#ffd479}.console .c{color:#8fd3ff}
+svg text{font-family:inherit}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:4px 0 10px 24px;border-left:2px solid var(--line);margin-left:8px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:#c4cfdb}
+.timeline li.done::before{background:var(--teal)}.timeline li.now::before{background:var(--amber);box-shadow:0 0 0 4px #ffe3b0}
+.timeline li.alert::before{background:var(--red)}
+.timeline .tm{font-size:12px;color:var(--mut)}
+.bar{height:16px;border-radius:8px;background:#e8edf3;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);transition:width .5s}
+.bar.old>i{background:#9aa9b9}
+.tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#0f2742;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50;display:none}
+.tour .st{font-size:12px;color:#ffcc66;font-weight:700}.tour h4{margin:2px 0 4px;font-size:18px}.tour p{margin:0;font-size:15.5px;color:#d6e2ee}.tour .btn{padding:11px 14px}
+.welcome{position:fixed;inset:0;background:rgba(15,39,66,.75);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.wbox{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.wbox h2{margin:4px 0 10px;color:var(--navy);font-size:21px}.wbox p{margin:6px 0;font-size:16px}
+.wbox .btn{width:100%;margin-top:10px;padding:13px;font-size:16.5px}
+.tour .row{justify-content:space-between}.tour .btn.ghost{background:#24476d;color:#fff}
+.qa{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding:4px}
+.qa .me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:85%}
+.qa .ai{align-self:flex-start;background:#f1f5f9;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:95%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid #b9d9d3;background:var(--teal-l);color:#0b5e55;border-radius:16px;padding:5px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.hb{display:grid;grid-template-columns:90px 1fr 46px;gap:6px;align-items:center;font-size:13px;margin:3px 0}.hb .bar{height:12px}
+.scene{background:linear-gradient(#eaf1f8,#dfe8f1);border-radius:12px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.seg{display:inline-flex;background:#eef2f6;border-radius:10px;padding:3px}.seg button{border:0;background:transparent;font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}.seg button.on.man{background:#7b8794}
+.scount{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin-top:8px}.scount b{font-size:18px;color:var(--navy)}
+.phone{max-width:330px;margin:0 auto;border:10px solid #1c2733;border-radius:32px;background:#f6f8fb;min-height:560px;overflow:hidden}
+.phone .pb{background:var(--navy);color:#fff;padding:12px 14px;font-weight:700}.phone .pb small{display:block;color:#b9c8d8;font-weight:400;font-size:12.5px}
+.phone .pc{padding:12px}.phone .pc>.btn{width:100%;margin-top:10px}
+.job{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.slot{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14px;cursor:pointer}.slot.on{border-color:var(--teal);background:var(--teal-l);font-weight:700}
+#sig{width:100%;height:110px;background:#fff;border:1px dashed #9fb3c8;border-radius:10px;touch-action:none;display:block;margin-top:6px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 16px 30px}
+.small{font-size:12.5px}
+a{color:#1d5fa8}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome"><div class="wbox">
+  <div style="font-size:34px">🛳️</div>
+  <h2>儲運營運整合指揮中心</h2>
+  <p><span id="wHi">您好，</span>這是我用 AI 練習寫程式做的一個儲運小示範，請您指教。</p>
+  <p class="mut small">所有營運數據、車號、櫃號皆為虛構示意。手機或電腦都可以看。</p>
+  <button class="btn" id="wGo">▶ 開始 3 分鐘導覽</button>
+  <button class="btn ghost" id="wSkip">先自己逛逛</button>
+  <div class="mut small" style="margin-top:12px">Oliver Projects</div>
+</div></div>
+<header>
+  <h1>🛳️ 儲運營運整合指揮中心</h1>
+  <div class="sub">船邊作業 · 轉運 · 內陸運輸 · 櫃場 · 倉儲 — 一個畫面看完整條貨櫃旅程</div>
+  <span class="demo-tag">概念示範 · 所有營運數據皆為虛構示意，非任何公司實際資料</span>
+  <button id="tourBtn" class="btn" style="margin:8px 0 0 8px;padding:5px 14px;font-size:13.5px;background:#ffcc66;color:#3a2a00">▶ 3 分鐘導覽</button>
+  <nav id="nav">
+    <button data-s="ov" class="on">總覽</button>
+    <button data-s="ask">💬 營運問答</button>
+    <button data-s="gate">① 閘口 AI 辨識</button>
+    <button data-s="disp">② 智慧派車</button>
+    <button data-s="api">③ 資料整合中台</button>
+    <button data-s="co2">④ 碳足跡報表</button>
+    <button data-s="net">⑤ 網路架構</button>
+    <button data-s="fleet">⑥ 車隊保修</button>
+    <button data-s="drv">⑦ 司機 App</button>
+    <button data-s="poc">⑧ 三個月 POC 與案例</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section id="ov" class="on">
+  <div class="card">
+    <h2>閘口與櫃場即時動畫</h2>
+    <div class="mut">切換「人工核對」與「AI 辨識」，看閘口隊伍的變化。動畫時間已縮短；車輛到達頻率相同，只差在每車核對時間。</div>
+    <div class="row"><div class="seg" id="sgA"><button class="man" data-m="man">人工核對</button><button data-m="ai" class="on">AI 辨識</button></div></div>
+    <div class="scene" style="margin-top:10px"><svg id="scA" viewBox="0 0 820 270"></svg></div>
+    <div class="scount" id="snA"></div>
+  </div>
+  <div class="grid g4" id="ovKpi"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>北中南據點即時狀態</h2>
+      <div class="mut">示意畫面：每 3 秒更新一次（虛構數據）。點選據點看詳細。</div>
+      <svg id="map" viewBox="0 0 440 470" style="width:100%;max-height:440px"></svg>
+      <div id="siteBox" class="note" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h2>一只貨櫃的完整旅程</h2>
+      <div class="mut">高價值貨物範例：AI 伺服器，2 × 40 呎櫃，台中港 → 大園物流園區 → 客戶（虛構）。</div>
+      <ul class="timeline" id="journey" style="margin-top:10px"></ul>
+      <div class="row"><button class="btn" id="jNext">▶ 推進下一步</button><button class="btn ghost" id="jReset">重來</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>今日異常與預警</h2>
+    <table><thead><tr><th>時間</th><th>據點</th><th>事件</th><th>系統建議</th></tr></thead><tbody id="alerts"></tbody></table>
+  </div>
+  <div class="note">💡 這個畫面的重點不是更多報表，而是<b>把分散在不同系統的資料（計費、派車、櫃場、倉儲）放在同一條時間軸上</b>，讓主管一眼看出哪裡卡住、會影響到哪位客戶。後面 ①～⑦ 是讓這個畫面成真的七個積木。</div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section id="ask">
+  <div class="card">
+    <h2>💬 營運問答：用一句話問公司現況</h2>
+    <div class="mut">主管不必翻報表，直接問。示範版依關鍵字回答下方虛構資料；正式版可接上 AI 語言模型與公司資料庫（資料留在公司內部）。手機可用鍵盤上的🎤直接說話輸入。</div>
+  </div>
+  <div class="card">
+    <div class="qa" id="qa"></div>
+    <div class="chips" id="qChips"></div>
+    <form id="qForm" class="row" style="margin-top:10px"><input id="qIn" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px" placeholder="例如：今天哪個櫃場最塞？"><button class="btn">問</button></form>
+  </div>
+</section>
+
+<!-- ================= GATE ================= -->
+<section id="gate">
+  <div class="card">
+    <h2>閘口與櫃場即時動畫</h2>
+    <div class="mut">切換「人工核對」與「AI 辨識」，看閘口隊伍的變化。動畫時間已縮短；車輛到達頻率相同，只差在每車核對時間。</div>
+    <div class="row"><div class="seg" id="sgB"><button class="man" data-m="man">人工核對</button><button data-m="ai" class="on">AI 辨識</button></div></div>
+    <div class="scene" style="margin-top:10px"><svg id="scB" viewBox="0 0 820 270"></svg></div>
+    <div class="scount" id="snB"></div>
+  </div>
+  <div class="card">
+    <h2>① 閘口 AI 辨識：貨櫃車不停車通過</h2>
+    <div class="mut">攝影機自動讀取車牌、櫃號（含 ISO 6346 檢查碼驗證）、封條，直接寫入櫃場系統。下方模擬一個櫃場一天 8 小時的閘口排隊情況。</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>模擬條件（可調整）</h3>
+      <label class="ctl">每小時到場車輛 <b id="gArrV"></b></label><input type="range" id="gArr" min="20" max="160" value="90">
+      <label class="ctl">閘口車道數 <b id="gLaneV"></b></label><input type="range" id="gLane" min="1" max="6" value="3">
+      <label class="ctl">人工核對每車時間（秒）<b id="gManV"></b></label><input type="range" id="gMan" min="40" max="240" step="10" value="120">
+      <label class="ctl">AI 辨識每車時間（秒）<b id="gAiV"></b></label><input type="range" id="gAi" min="5" max="60" step="5" value="15">
+      <div class="row"><button class="btn" id="gRun">▶ 模擬一天</button></div>
+      <div class="assume">假設：車輛隨機到達（Poisson），每車道一次處理一台；怠速油耗 2.5 公升/小時、柴油 2.68 kg CO₂/公升（示意值）。<br>參考：中華電信與臺灣港務公司的自動化門哨，查驗由每車次約 4 分鐘降至 10 秒內（見 ⑧）。</div>
+    </div>
+    <div class="card">
+      <h3>結果比較</h3>
+      <div id="gRes" class="mut">按「模擬一天」開始。</div>
+      <svg id="gChart" viewBox="0 0 520 200" style="width:100%;margin-top:8px"></svg>
+    </div>
+  </div>
+  <div class="card">
+    <h3>即時辨識紀錄（模擬）</h3>
+    <div class="console" id="ocr"></div>
+    <div class="row"><button class="btn ghost" id="ocrBtn">下一台車通過閘口</button><span class="mut small">櫃號使用虛構箱主代碼 DEMU，檢查碼依 ISO 6346 計算；故意錯一碼的櫃號會被系統攔下。</span></div>
+  </div>
+</section>
+
+<!-- ================= DISPATCH ================= -->
+<section id="disp">
+  <div class="card">
+    <h2>② 智慧派車：減少空車里程</h2>
+    <div class="mut">同一天、同樣的拖運任務，比較「北中南各自調度」（各區只派自己的車；同一據點剛好有任務才接，否則空車回車隊）與「全台車隊在同一系統統一調度」（任何位置的車都能接下一趟，回頭車自動串接）。這是真正會跑的演算法，不是固定數字。</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>條件</h3>
+      <label class="ctl">今日拖運任務數 <b id="dJobV"></b></label><input type="range" id="dJob" min="20" max="120" step="10" value="60">
+      <label class="ctl">可用拖車數 <b id="dTruckV"></b></label><input type="range" id="dTruck" min="10" max="80" step="2" value="30">
+      <div class="row"><button class="btn" id="dRun">▶ 產生新的一天並比較</button></div>
+      <div class="assume">據點間距離為公路里程約略值；時速 50 公里、每次裝卸 40 分鐘、每車每班最多 12 小時；空車油耗 0.30 公升/公里（示意值）。任務為虛構，集中於港口 ↔ 櫃場 ↔ 物流園區。</div>
+    </div>
+    <div class="card">
+      <h3>結果</h3>
+      <div id="dRes" class="mut">按「產生新的一天」開始。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>派車明細（兩種做法結果不同的任務，最多 12 筆）</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>任務</th><th>起點 → 終點</th><th>各區各自調度</th><th>統一智慧調度</th></tr></thead><tbody id="dTab"></tbody></table></div>
+    <div class="note">⚠️ 演算法只是建議，<b>調度員保有最後決定權</b>。第一階段建議「影子模式」：系統只提出建議、與實際派車並排比較，不改變現場作業。</div>
+  </div>
+</section>
+
+<!-- ================= API ================= -->
+<section id="api">
+  <div class="card">
+    <h2>③ 資料整合中台：北中南帳務一次對齊</h2>
+    <div class="mut">不改動既有核心系統，只在外層加一層標準 API，把格式不同的資料轉成同一種格式，並自動找出異常。以下是同一位客戶在三個據點的帳務資料（虛構）。</div>
+  </div>
+  <div class="grid g3" id="apiSrc"></div>
+  <div class="row" style="margin-bottom:14px"><button class="btn" id="apiRun">⚙️ 透過 API 中台整合與對帳</button><button class="btn ghost" id="apiReset">還原</button></div>
+  <div class="card" id="apiOut" style="display:none">
+    <h3>整合後的客戶對帳單</h3>
+    <div style="overflow-x:auto"><table><thead><tr><th>日期</th><th>據點</th><th>櫃號</th><th>項目</th><th>金額（含稅）</th><th>檢查</th></tr></thead><tbody id="apiTab"></tbody></table></div>
+    <div id="apiSum" class="row"></div>
+  </div>
+  <div class="note">💡 現有 Java / C / SQL 核心系統<b>完全不用重寫</b>：中台先以「唯讀」方式讀取資料，驗證無誤後才考慮回寫。這也是內部資訊部門最容易接受的做法。</div>
+</section>
+
+<!-- ================= CO2 ================= -->
+<section id="co2">
+  <div class="card">
+    <h2>④ 單趟碳足跡報表：給國際客戶的加值服務</h2>
+    <div class="mut">歐美大廠越來越要求物流商提供範疇三（Scope 3）運輸碳排數據。系統可由實際行駛里程與油耗自動算出每一張單的碳足跡。</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>選擇運送路線</h3>
+      <label class="ctl">路線</label>
+      <select id="cRoute" style="width:100%"></select>
+      <label class="ctl">櫃數 <b id="cBoxV"></b></label><input type="range" id="cBox" min="1" max="10" value="2">
+      <label class="ctl">重車油耗（公升/公里）<b id="cFuelV"></b></label><input type="range" id="cFuel" min="0.25" max="0.6" step="0.01" value="0.40">
+      <label class="ctl"><input type="checkbox" id="cBack"> 回程已由智慧派車串接（不計空車回程）</label>
+      <div class="assume">柴油 2.68 kg CO₂/公升；空車回程 0.30 公升/公里。示意算法，正式報告應採用 ISO 14083 / GLEC 方法與實際油耗資料。</div>
+    </div>
+    <div class="card" id="cReport"></div>
+  </div>
+</section>
+
+<!-- ================= NETWORK ================= -->
+<section id="net">
+  <div class="card">
+    <h2>⑤ 網路架構：據點斷線也不停工</h2>
+    <div class="mut">每個據點同時有「專線」與「寬頻 / 5G」兩條路，由 SD-WAN 自動選路。點下方按鈕模擬某據點專線中斷。</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <svg id="netSvg" viewBox="0 0 440 360" style="width:100%"></svg>
+      <div class="row" id="netBtns"></div>
+    </div>
+    <div class="card">
+      <h3>事件紀錄</h3>
+      <div class="console" id="netLog"></div>
+      <div class="note" style="margin-top:12px">📌 <b>誠實說明成本：</b>SD-WAN 不一定省錢。台灣案例（嘉澤端子）的結果是<b>網路費用大致持平，但頻寬大幅提升、連線穩定</b>。真正的效益是：同樣預算下更大頻寬、斷線自動切換、總部集中管理各據點，不必派人到現場設定。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLEET ================= -->
+<section id="fleet">
+  <div class="card">
+    <h2>⑥ 車隊保修：卡車與巴士在同一個畫面</h2>
+    <div class="mut">曳引車、交通車、遊覽車的保養里程、代檢到期與車況警示集中管理。系統依派車需求，把進廠時間排在最不影響營運的日子。車號與數據皆為虛構。</div>
+  </div>
+  <div class="grid g4" id="fKpi"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-top:0"><h3 style="margin:0">車輛清單</h3><div class="seg" id="fSeg"><button data-f="all" class="on">全部</button><button data-f="truck">曳引車</button><button data-f="bus">客車</button></div></div>
+    <div style="overflow-x:auto;margin-top:8px"><table><thead><tr><th>車號</th><th>車種 · 據點</th><th>里程 / 下次保養</th><th>代檢到期</th><th>狀態</th><th>動作</th></tr></thead><tbody id="fTab"></tbody></table></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>未來一週派車需求（示意）</h3><div class="mut small">需求越低，越適合安排進廠；綠色代表建議日。</div><div id="fLoad" style="margin-top:8px"></div></div>
+    <div class="card"><h3>保修廠排程</h3><div class="console" id="fLog"></div></div>
+  </div>
+  <div class="assume">預測警示示意：由車機回傳的水溫、煞車、電瓶數據找出異常趨勢，在故障前提醒。加油與代檢紀錄可由自營加油站、代檢廠的系統自動帶入，不需人工抄寫。</div>
+</section>
+
+<!-- ================= DRIVER APP ================= -->
+<section id="drv">
+  <div class="card">
+    <h2>⑦ 司機 App：一支手機跑完一趟</h2>
+    <div class="mut">接單、預約閘口、QR 通行、拍照與簽名簽收，全部在手機上完成；每一步即時回傳總部。手機畫面可以直接點按操作（虛構資料）。</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="phone" id="phone"></div></div>
+    <div class="card"><h3>總部即時看到</h3><div class="console" id="drvLog" style="max-height:420px"></div>
+      <div class="note">💡 司機不必再打電話回報、拍紙本單據傳 LINE。閘口預約讓車輛錯開尖峰；簽收照片、時間與地點自動附在客戶帳單上，減少爭議。</div></div>
+  </div>
+</section>
+
+<!-- ================= POC ================= -->
+<section id="poc">
+  <div class="card">
+    <h2>⑧ 建議做法：挑一個點，三個月看數字</h2>
+    <div class="mut">大集團最怕一開始就全面翻新。建議只選<b>一個據點、一個痛點</b>，用外掛方式試做，不動核心系統。</div>
+    <table style="margin-top:10px"><thead><tr><th>週次</th><th>做什麼</th><th>交付成果</th></tr></thead><tbody>
+      <tr><td>第 1–3 週</td><td>選定試點（例：某櫃場 2 條閘口車道，或某區的拖車調度）；盤點現有攝影機、資料表與流程；建立唯讀資料介接。</td><td>現況基準數據（每車平均停留時間、空車里程）</td></tr>
+      <tr><td>第 4–8 週</td><td><b>影子模式</b>：系統與現有人工作業並行，只記錄、只建議，不改變現場。</td><td>辨識正確率、建議派車與實際派車的差異報告</td></tr>
+      <tr><td>第 9–12 週</td><td>小範圍正式使用（例：預約車輛免停車通過），量測成效。</td><td>成效報告：省下的時間、油耗、人力；是否擴大的建議</td></tr>
+    </tbody></table>
+    <div class="note">成功標準請在第 1 週就與現場主管一起訂好，例如「閘口平均停留時間下降 30%」或「空車里程下降 10%」。數字由現場資料說話，而不是由廠商簡報說話。</div>
+  </div>
+  <div class="card">
+    <h2>與公開經營方向的對應</h2>
+    <div class="mut">依 2026 年公開報導整理，非內部資料。</div>
+    <table style="margin-top:8px"><thead><tr><th>公開提到的方向</th><th>本示範對應</th></tr></thead><tbody>
+      <tr><td>串聯船邊作業、轉運、內陸運輸與複合式倉儲物流，提升營運效率（<a href="https://wantrich.chinatimes.com/news/20260811900633-420101" target="_blank" rel="noopener">旺得富 2026/8</a>）</td><td>總覽的「一只貨櫃的完整旅程」、② 智慧派車</td></tr>
+      <tr><td>承攬業務看好 AI 伺服器、半導體與電商需求（同上）</td><td>以 AI 伺服器貨櫃為例；④ 碳足跡報告作為給國際客戶的加值服務</td></tr>
+      <tr><td>長榮物流以「數位化營運升級」為主軸之一（<a href="https://udn.com/news/story/7241/9527058" target="_blank" rel="noopener">聯合新聞網</a>）</td><td>③ 資料整合中台、⑦ 司機 App：不動核心的升級起點</td></tr>
+      <tr><td>新購曳引車與大客車、機具汰舊換新（同上）</td><td>⑥ 車隊保修：新舊車輛的保養、代檢與車況集中管理</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2>已查證的參考案例</h2>
+    <table><thead><tr><th>案例</th><th>做了什麼</th><th>公開成果</th></tr></thead><tbody>
+      <tr><td>中華電信 × 臺灣港務公司<br><span class="mut">自動化門哨</span></td><td>AI 車櫃影像辨識、RFID 人車辨識</td><td>貨櫃車查驗由每車次約 4 分鐘降至 10 秒內通過<br><a href="https://ithome.com.tw/pr/167901" target="_blank" rel="noopener">iThome 報導</a></td></tr>
+      <tr><td>高雄港、台中港貨櫃碼頭<br><span class="mut">櫃場人車櫃辨識與定位</span></td><td>AI 車輛辨識、RFID 報到、場內定位導引、場外車預報</td><td>平均作業時間降為同港區其他櫃場的 30% 以下（獲經濟部製程/流程創新獎）<br><a href="https://ithome.com.tw/pr/167901" target="_blank" rel="noopener">iThome 報導</a></td></tr>
+      <tr><td>長榮海運 × 中華電信<br><span class="mut">高雄港第七貨櫃中心</span></td><td>獨立 5G 全場覆蓋，遠距遙控橋式機，AIoT 串聯倉儲與安防</td><td>台灣首座實際應用 5G 的智慧貨櫃場域<br><a href="https://technews.tw/2025/05/09/evergreen-5g-remote-control-container-handling/" target="_blank" rel="noopener">科技新報報導</a></td></tr>
+      <tr><td>臺灣港務公司 高雄港<br><span class="mut">EIR 單據數位化</span></td><td>AI 辨識紙本交領單，自動轉入櫃場系統；提供預約車輛數據</td><td>減少人工輸入與車輛排隊等待<br><a href="https://www.ithome.com.tw/news/180666" target="_blank" rel="noopener">iThome 報導</a></td></tr>
+      <tr><td>嘉澤端子<br><span class="mut">跨國 SD-WAN</span></td><td>以 SD-WAN 取代部分 MPLS 專線串接海外工廠</td><td>網路費用大致持平，頻寬大幅提升、連線穩定<br><a href="https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?CnlID=13&id=774975" target="_blank" rel="noopener">DIGITIMES 報導</a></td></tr>
+    </tbody></table>
+  </div>
+</section>
+</main>
+<div class="tour" id="tour"><div class="st" id="tStep"></div><h4 id="tTitle"></h4><p id="tText"></p>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="tPrev">◀ 上一步</button><button class="btn ghost" id="tEnd">結束</button><button class="btn" id="tNext">下一步 ▶</button></div></div>
+<footer>Storage_Transport_Optimization v0.5 · 概念示範 by Oliver Projects · 所有營運數據、車號、櫃號均為虛構示意 · 非任何公司官方系統<br>本頁可離線開啟，不傳送任何資料</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[ri(0,a.length-1)];
+const fmt=n=>Math.round(n).toLocaleString("zh-TW");
+// ---------- tabs ----------
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));scrollTo(0,0)});
+
+// ---------- sites & distances (approximate road km) ----------
+const S={XZ:{n:"汐止貨櫃場",x:305,y:58,r:1},TP:{n:"台北港",x:238,y:40,r:0},DY:{n:"大園物流園區",x:196,y:92,r:0},TY:{n:"桃園貨櫃場",x:252,y:128,r:1},TC:{n:"台中港",x:128,y:240,r:1},KH:{n:"高雄",x:150,y:410,r:1}};
+const D={XZ:{TP:45,DY:55,TY:45,TC:175,KH:355},TP:{DY:35,TY:40,TC:150,KH:335},DY:{TY:20,TC:140,KH:325},TY:{TC:130,KH:315},TC:{KH:190},KH:{}};
+const dist=(a,b)=>a===b?0:(D[a][b]||D[b][a]);
+
+// ---------- overview ----------
+const ov={yard:{XZ:72,TP:81,DY:64,TY:77,TC:69,KH:85},queue:{XZ:6,TP:9,DY:3,TY:7,TC:5,KH:11}};
+function drawMap(){
+  const sv=$("map");let h=`<path d="M300 14 C345 30 350 90 335 140 C315 200 280 260 245 320 C220 370 205 420 180 455 C150 440 120 400 105 340 C92 280 100 200 140 130 C170 80 230 30 300 20Z" fill="#e8eef5" stroke="#c7d3e0"/>`;
+  const links=[["XZ","TP"],["TP","DY"],["DY","TY"],["TY","XZ"],["TY","TC"],["TC","KH"]];
+  links.forEach(([a,b])=>h+=`<line x1="${S[a].x}" y1="${S[a].y}" x2="${S[b].x}" y2="${S[b].y}" stroke="#9fb3c8" stroke-dasharray="4 4"/>`);
+  for(const k in S){const s=S[k],y=ov.yard[k],q=ov.queue[k];const c=y>=85||q>=10?"#c0392b":y>=75||q>=7?"#c97a00":"#1e8e4e";
+    const tx=s.r?s.x+14:s.x-14,an=s.r?"start":"end";
+    h+=`<g style="cursor:pointer" onclick="siteInfo('${k}')"><circle cx="${s.x}" cy="${s.y}" r="11" fill="${c}" opacity=".18"/><circle cx="${s.x}" cy="${s.y}" r="6" fill="${c}"/>
+    <text x="${tx}" y="${s.y-2}" text-anchor="${an}" font-size="12.5" font-weight="700" fill="#0f2742">${s.n}</text>
+    <text x="${tx}" y="${s.y+13}" text-anchor="${an}" font-size="11.5" fill="#5f6f80">堆場 ${y}% · 排隊 ${q} 車</text></g>`}
+  sv.innerHTML=h;
+}
+window.siteInfo=k=>{const y=ov.yard[k],q=ov.queue[k],b=$("siteBox");b.style.display="block";
+  b.innerHTML=`<b>${S[k].n}</b>（示意）　堆場使用率 ${y}% · 閘口排隊 ${q} 車 · 預估等候 ${Math.round(q*1.8)} 分鐘<br>建議：${q>=10?"開放預約車輛走 AI 快速車道，並通知外包車隊錯峰進場":y>=85?"將部分空櫃轉往鄰近據點，或提前安排出場":"運作正常"}`};
+function drawKpi(){
+  const yardAvg=Object.values(ov.yard).reduce((a,b)=>a+b)/6, qSum=Object.values(ov.queue).reduce((a,b)=>a+b);
+  const k=[["今日進出櫃量（示意）",fmt(5200+ri(-60,60))+" TEU","較上週同日 +3.2%","up"],["堆場平均使用率",yardAvg.toFixed(0)+"%",yardAvg>78?"接近警戒":"正常",yardAvg>78?"dn":"up"],["各閘口排隊總數",qSum+" 車","預估平均等候 "+(qSum*1.8/6).toFixed(0)+" 分","dn"],["準時交付率",(96+Math.random()).toFixed(1)+"%","目標 97%","up"]];
+  $("ovKpi").innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s ${x[3]}">${x[2]}</div></div>`).join("");
+}
+const ALERTS=[["08:12","高雄","閘口排隊 11 車，等候約 20 分鐘","啟用 AI 快速車道；通知 3 家外包車隊延後 30 分鐘進場"],["09:40","台中港","船舶延誤 6 小時（虛構船名 DEMO STAR）","重排 14 趟船邊拖運；釋出 5 台拖車支援桃園"],["10:05","大園物流園區","AI 伺服器貨櫃溫濕度接近上限","通知倉儲主管檢查；同步告知客戶並提供處理紀錄"],["10:30","桃園貨櫃場","同一櫃號兩筆計費（疑似重複）","中台自動標記，待帳務確認後沖銷"]];
+$("alerts").innerHTML=ALERTS.map(a=>`<tr><td class="mono">${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td class="mut">${a[3]}</td></tr>`).join("");
+const J=[["船邊卸櫃","台中港 · 虛構船名 DEMO STAR","2 × 40 呎櫃卸下；AI 辨識櫃號與封條，自動寫入櫃場系統"],["櫃場暫存","台中港櫃場","系統依提領預約排定出場時間，避開閘口尖峰"],["報關放行","海關系統介接","放行訊息自動回傳，不需人工轉輸"],["內陸拖運","台中港 → 大園，約 140 公里","智慧派車串接回程任務：拖車回程載運大園 → 台中港出口櫃，不空車"],["異常預警","國道塞車 25 分鐘","系統自動通知倉儲調整收貨時段，並推播預計到達時間給客戶"],["物流園區入倉","大園物流園區","閘口不停車通過；溫濕度感測開始記錄"],["配送客戶","客戶廠區","簽收、碳足跡報告與全程紀錄自動寄給客戶"]];
+let jStep=0;
+function drawJourney(){const t0=new Date();t0.setHours(6,30,0,0);
+  $("journey").innerHTML=J.map((s,i)=>{const t=new Date(t0.getTime()+i*95*60000);const cls=i<jStep?(i===4?"alert":"done"):i===jStep?"now":"";
+  return `<li class="${cls}"><div><b>${s[0]}</b> <span class="tm">${t.toTimeString().slice(0,5)} · ${s[1]}</span></div>${i<=jStep?`<div class="mut">${s[2]}</div>`:""}</li>`}).join("")}
+$("jNext").onclick=()=>{if(jStep<J.length-1)jStep++;drawJourney()};$("jReset").onclick=()=>{jStep=0;drawJourney()};
+setInterval(()=>{for(const k in S){ov.yard[k]=Math.max(55,Math.min(92,ov.yard[k]+ri(-2,2)));ov.queue[k]=Math.max(0,Math.min(14,ov.queue[k]+ri(-2,2)))}drawMap();drawKpi()},3000);
+drawMap();drawKpi();drawJourney();
+
+// ---------- gate simulation ----------
+["gArr","gLane","gMan","gAi"].forEach(id=>{const f=()=>$(id+"V").textContent=$(id).value+(id==="gArr"?" 台":id==="gLane"?" 道":" 秒");$(id).oninput=f;f()});
+function poissonArrivals(perHour,hours){const out=[];let t=0;while(true){t+=-Math.log(1-Math.random())*3600/perHour;if(t>hours*3600)break;out.push(t)}return out}
+function simGate(arr,lanes,svc){const free=Array(lanes).fill(0);let wait=0,maxQ=0;const qSeries=[];const done=[];
+  for(const a of arr){let i=free.indexOf(Math.min(...free));const start=Math.max(a,free[i]);wait+=start-a;free[i]=start+svc;done.push([a,start])}
+  for(let m=0;m<=480;m+=10){const t=m*60;let q=0;for(const [a,s] of done)if(a<=t&&s>t)q++;qSeries.push(q);maxQ=Math.max(maxQ,q)}
+  return{avg:wait/arr.length,total:wait/3600,maxQ,qSeries}}
+function runGate(){const arr=poissonArrivals(+$("gArr").value,8),L=+$("gLane").value;
+  const m=simGate(arr,L,+$("gMan").value),a=simGate(arr,L,+$("gAi").value);
+  const fuel=(m.total-a.total)*2.5,co2=fuel*2.68;
+  const util=(+$("gArr").value*+$("gMan").value)/(3600*L);
+  $("gRes").innerHTML=`<table><tr><th></th><th>人工核對</th><th>AI 辨識</th></tr>
+  <tr><td>車輛數（8 小時）</td><td colspan="2">${arr.length} 台</td></tr>
+  <tr><td>平均每車等候</td><td>${(m.avg/60).toFixed(1)} 分鐘</td><td><b class="up">${(a.avg/60).toFixed(1)} 分鐘</b></td></tr>
+  <tr><td>最長排隊</td><td>${m.maxQ} 台</td><td><b class="up">${a.maxQ} 台</b></td></tr>
+  <tr><td>全天車輛等候總時數</td><td>${m.total.toFixed(1)} 小時</td><td><b class="up">${a.total.toFixed(1)} 小時</b></td></tr></table>
+  <div class="row"><span class="tag t-ok">每天少等 ${(m.total-a.total).toFixed(0)} 車·小時</span><span class="tag t-info">怠速少燒約 ${fmt(fuel)} 公升柴油 ≈ ${fmt(co2)} kg CO₂</span>${util>1?`<span class="tag t-bad">人工模式下閘口處理能力不足（負載 ${(util*100).toFixed(0)}%），隊伍會越排越長</span>`:""}</div>`;
+  const W=520,H=200,mx=Math.max(4,...m.qSeries,...a.qSeries),px=i=>40+i*(W-60)/48,py=v=>H-30-v*(H-50)/mx;
+  const line=(s,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${s.map((v,i)=>px(i)+","+py(v)).join(" ")}"/>`;
+  let g=`<line x1="40" y1="${H-30}" x2="${W-20}" y2="${H-30}" stroke="#c7d3e0"/><text x="40" y="${H-10}" font-size="11" fill="#5f6f80">08:00</text><text x="${W-60}" y="${H-10}" font-size="11" fill="#5f6f80">16:00</text><text x="4" y="${py(mx)+4}" font-size="11" fill="#5f6f80">${mx} 台</text>`;
+  g+=line(m.qSeries,"#9aa9b9")+line(a.qSeries,"#0d8a7d")+`<text x="${W-170}" y="18" font-size="12" fill="#5f6f80">— 人工</text><text x="${W-100}" y="18" font-size="12" fill="#0d8a7d">— AI 辨識</text><text x="40" y="18" font-size="12" fill="#0f2742" font-weight="700">閘口排隊車輛數</text>`;
+  $("gChart").innerHTML=g}
+$("gRun").onclick=runGate;
+// ISO 6346 check digit
+function iso6346(code){const v={};let n=10;for(let c=65;c<=90;c++){if(n%11===0)n++;v[String.fromCharCode(c)]=n++}
+  let s=0;for(let i=0;i<10;i++){const ch=code[i];const val=/[0-9]/.test(ch)?+ch:v[ch];s+=val*Math.pow(2,i)}return s%11%10}
+let ocrN=0;
+function ocrNext(){const body="DEMU"+String(ri(0,999999)).padStart(6,"0");let cd=iso6346(body);const bad=(++ocrN%5===0);const shown=bad?(cd+ri(1,8))%10:cd;
+  const plate=pick(["KAA","KAB","KAC","KBD"])+"-"+ri(1000,9999);const t=new Date().toTimeString().slice(0,8);const lane=ri(1,3);
+  const line=bad?`<div><span class="y">${t}</span> 車道${lane} 車牌 <span class="c">${plate}</span> 櫃號 <span class="c">${body} ${shown}</span> → <span class="y">⚠ 檢查碼不符（應為 ${cd}）：疑似辨識錯誤或櫃號登打錯誤，轉人工確認</span></div>`
+  :`<div><span class="y">${t}</span> 車道${lane} 車牌 <span class="c">${plate}</span> 櫃號 <span class="c">${body} ${cd}</span> ${pick(["40'HC","20'GP","40'GP"])} 封條 ✓ → <span class="g">預約相符，放行（${ri(6,14)} 秒）</span></div>`;
+  $("ocr").insertAdjacentHTML("afterbegin",line)}
+$("ocrBtn").onclick=ocrNext;for(let i=0;i<4;i++)ocrNext();
+
+// ---------- dispatch ----------
+["dJob","dTruck"].forEach(id=>{const f=()=>$(id+"V").textContent=$(id).value+(id==="dJob"?" 趟":" 台");$(id).oninput=f;f()});
+const HOME={XZ:.25,TY:.35,TC:.2,KH:.2};
+const REG={XZ:"北",TP:"北",DY:"北",TY:"北",TC:"中",KH:"南"};
+function genJobs(n){const pairs=[["TP","TY",5],["TY","TP",5],["TP","XZ",3],["XZ","TP",3],["DY","TY",3],["TY","DY",3],["TP","DY",3],["DY","TP",3],["TC","TY",2],["TY","TC",2],["TC","DY",2],["DY","TC",2],["KH","TC",1],["TC","KH",1],["XZ","TY",2],["TY","XZ",2]];
+  const bag=[];pairs.forEach(p=>{for(let i=0;i<p[2];i++)bag.push(p)});
+  const jobs=[];for(let i=0;i<n;i++){const p=pick(bag);jobs.push({id:i+1,o:p[0],d:p[1],t:rnd(6,16)})}return jobs.sort((a,b)=>a.t-b.t)}
+function genTrucks(n){const t=[];const keys=Object.keys(HOME);for(let i=0;i<n;i++){let r=Math.random(),k=keys[0];for(const kk of keys){if(r<HOME[kk]){k=kk;break}r-=HOME[kk]}t.push({id:i+1,home:k})}return t}
+const SPD=50,HND=40/60,MAXH=12;
+function dispatchBase(jobs,trucks){const st=trucks.map(t=>({...t,at:t.home,time:6,work:0,used:false}));let empty=0,loaded=0,unserved=0;const plan={};
+  for(const j of jobs){
+    if(!false)for(const t of st){ // experienced dispatcher: a truck waits at most 1 h at the delivery site for a job there, then drives home
+      if(t.at!==t.home&&!(t.at===j.o&&t.time<=j.t+0.5)&&t.time+1<j.t){const r=dist(t.at,t.home);empty+=r;t.time+=r/SPD;t.at=t.home}}
+    let best=null,bc=1e9;
+    for(const t of st){
+      if(REG[t.home]!==REG[j.o])continue; // each region dispatches only its own trucks
+      if(t.at!==t.home&&t.at!==j.o)continue;
+      const dead=dist(t.at,j.o);const arrive=Math.max(t.time+dead/SPD,j.t);const finish=arrive+HND+dist(j.o,j.d)/SPD+HND;const back=dist(j.d,t.home)/SPD;
+      if(finish-(t.start??(arrive-dead/SPD))>MAXH)continue;
+      const late=Math.max(0,arrive-j.t-1);
+      const cost=false?dead+late*20:dead+late*40+t.work*0.01;
+      if(late>2)continue;
+      if(cost<bc){bc=cost;best={t,dead,arrive,finish}}}
+    if(!best){unserved++;plan[j.id]="—（無車可派）";continue}
+    const t=best.t;if(t.start==null)t.start=best.arrive-best.dead/SPD;t.used=true;loaded+=dist(j.o,j.d);empty+=best.dead;t.at=j.d;t.time=best.finish;
+    t.work++;plan[j.id]=`車 ${String(t.id).padStart(2,"0")}（${S[t.home].n.slice(0,2)}）空駛 ${Math.round(best.dead)} km`}
+  for(const t of st)if(t.used)empty+=dist(t.at,t.home);
+  return{empty,loaded,unserved,used:st.filter(t=>t.used).length,plan}}
+function dispatchSmart(jobs,trucks){ // one shared fleet: any truck, wherever it is, may take the next job; no forced trip home
+  const st=trucks.map(t=>({...t,at:t.home,time:6,work:0,used:false}));let empty=0,loaded=0,unserved=0;const plan={};const claimed=new Set();
+  for(const j of jobs){let best=null,bc=1e9;claimed.add(j);
+    for(const t of st){const dead=dist(t.at,j.o);const arrive=Math.max(t.time+dead/SPD,j.t);const finish=arrive+HND+dist(j.o,j.d)/SPD+HND;
+      if(finish-(t.start??(arrive-dead/SPD))>MAXH)continue;const late=Math.max(0,arrive-j.t-1);if(late>2)continue;
+      // look ahead: keep a truck in place if another job will start where it stands within 2 hours
+      let opp=0;if(dead>0)for(const k of jobs){if(k.t>j.t&&k.t<j.t+2&&k.o===t.at&&!claimed.has(k)){opp=35;break}}
+      const cost=dead+opp+late*40+t.work*0.01;if(cost<bc){bc=cost;best={t,dead,arrive,finish}}}
+    if(!best){unserved++;plan[j.id]="—（無車可派）";continue}
+    const t=best.t;if(t.start==null)t.start=best.arrive-best.dead/SPD;t.used=true;loaded+=dist(j.o,j.d);empty+=best.dead;t.at=j.d;t.time=best.finish;t.work++;
+    plan[j.id]=`車 ${String(t.id).padStart(2,"0")}（${S[t.home].n.slice(0,2)}）空駛 ${Math.round(best.dead)} km`}
+  for(const t of st)if(t.used)empty+=dist(t.at,t.home);
+  return{empty,loaded,unserved,used:st.filter(t=>t.used).length,plan}}
+function runDisp(){const jobs=genJobs(+$("dJob").value),trucks=genTrucks(+$("dTruck").value);
+  const a=dispatchBase(jobs,trucks),b=dispatchSmart(jobs,trucks);
+  const per=x=>x.empty/Math.max(1,jobs.length-x.unserved);const pct=(1-per(b)/per(a))*100;
+  lastDisp={jobs:jobs.length,pa:per(a),pb:per(b),pct};const save=(per(a)-per(b))*(jobs.length-b.unserved);
+  const share=x=>x.empty/(x.empty+x.loaded)*100;
+  $("dRes").innerHTML=`<table><tr><th></th><th>各區各自調度</th><th>統一智慧調度</th></tr>
+  <tr><td>完成任務</td><td>${jobs.length-a.unserved} / ${jobs.length}</td><td>${jobs.length-b.unserved} / ${jobs.length}</td></tr>
+  <tr><td>空車里程（總計）</td><td>${fmt(a.empty)} km</td><td>${fmt(b.empty)} km</td></tr>
+  <tr><td>每完成一趟的空車里程</td><td>${per(a).toFixed(1)} km</td><td><b class="${pct>0?"up":"dn"}">${per(b).toFixed(1)} km</b></td></tr>
+  <tr><td>空車比例</td><td>${share(a).toFixed(0)}%</td><td><b class="up">${share(b).toFixed(0)}%</b></td></tr>
+  <tr><td>出勤車輛</td><td>${a.used} 台</td><td>${b.used} 台</td></tr></table>
+  <div style="margin-top:10px" class="small">每趟空車里程（灰：各區各自調度；綠：統一智慧調度）</div><div class="bar old"><i style="width:${Math.min(100,per(a)/Math.max(per(a),per(b))*100).toFixed(0)}%"></i></div><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,per(b)/Math.max(per(a),per(b))*100).toFixed(0)}%"></i></div>
+  <div class="row">${b.unserved<a.unserved?`<span class="tag t-ok">多完成 ${a.unserved-b.unserved} 趟任務</span>`:""}<span class="tag ${pct>0?"t-ok":"t-warn"}">每趟空車里程 ${pct>0?"−":"+"}${Math.abs(pct).toFixed(0)}%</span>${save>0?`<span class="tag t-info">同樣任務量約少空駛 ${fmt(save)} km ≈ ${fmt(save*0.30)} 公升柴油 / 天</span>`:""}</div>
+  <div class="mut small" style="margin-top:6px">每按一次會產生不同的一天，結果會變動；這正是試點時要用真實資料驗證的原因。</div>`;
+  const diff=jobs.filter(j=>a.plan[j.id]!==b.plan[j.id]),same=jobs.filter(j=>a.plan[j.id]===b.plan[j.id]);
+  const show=diff.slice(0,12).concat(same.slice(0,Math.max(0,12-diff.length))).sort((x,y)=>x.t-y.t);
+  $("dTab").innerHTML=show.map(j=>`<tr><td>#${j.id} <span class="mut">${String(Math.floor(j.t)).padStart(2,"0")}:${String(Math.floor(j.t%1*60)).padStart(2,"0")}</span></td><td>${S[j.o].n} → ${S[j.d].n}</td><td class="mut">${a.plan[j.id]}</td><td>${b.plan[j.id]}</td></tr>`).join("")}
+$("dRun").onclick=runDisp;
+
+// ---------- API integration ----------
+const SRC={
+  "桃園系統":{fmt:"民國日期 · 櫃號含空格 · 金額未稅",rows:[["115/12/01","DEMU 123456 0","吊櫃費",1800],["115/12/01","DEMU 123456 0","吊櫃費",1800],["115/12/03","DEMU 220871 3","倉租",5200]]},
+  "台中系統":{fmt:"西元 YYYYMMDD · 櫃號無空格 · 金額含稅",rows:[["20261202","DEMU5550123","拖運費",9450],["20261204","DEMU4419021","吊櫃費",1890]]},
+  "高雄系統":{fmt:"西元 YYYY-MM-DD · 櫃號小寫 · 金額未稅",rows:[["2026-12-02","demu3301456","修洗費",2400],["2026-12-05","demu7781205","拖運費",8800]]}};
+function apiSrc(){$("apiSrc").innerHTML=Object.entries(SRC).map(([k,v])=>`<div class="card"><h3>${k}</h3><div class="mut small">${v.fmt}</div><table class="mono" style="font-size:12px;margin-top:6px">${v.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`).join("")}
+function normBox(s){const c=s.replace(/\s/g,"").toUpperCase();return c.slice(0,4)+" "+c.slice(4,10)+" "+c.slice(10)}
+function runApi(){const out=[];
+  for(const [k,v] of Object.entries(SRC))for(const r of v.rows){let d=r[0],amt=r[3];
+    if(k==="桃園系統"){const p=d.split("/");d=`${+p[0]+1911}-${p[1]}-${p[2]}`;amt=Math.round(amt*1.05)}
+    else if(k==="台中系統")d=`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`;
+    else amt=Math.round(amt*1.05);
+    out.push({d,site:k.replace("系統",""),box:normBox(r[1]),item:r[2],amt,chk:[]})}
+  out.sort((a,b)=>a.d.localeCompare(b.d));
+  const seen={};for(const o of out){const key=o.d+o.box+o.item;if(seen[key])o.chk.push(["t-bad","疑似重複計費"]);seen[key]=1;
+    const b=o.box.replace(/\s/g,"");if(iso6346(b.slice(0,10))!==+b[10])o.chk.push(["t-warn","櫃號檢查碼不符"]);if(!o.chk.length)o.chk.push(["t-ok","正常"])}
+  $("apiTab").innerHTML=out.map(o=>`<tr><td class="mono">${o.d}</td><td>${o.site}</td><td class="mono">${o.box}</td><td>${o.item}</td><td>NT$ ${fmt(o.amt)}</td><td>${o.chk.map(c=>`<span class="tag ${c[0]}">${c[1]}</span>`).join(" ")}</td></tr>`).join("");
+  const tot=out.reduce((s,o)=>s+o.amt,0),dup=out.filter(o=>o.chk.some(c=>c[1].includes("重複"))).reduce((s,o)=>s+o.amt,0),n=out.filter(o=>o.chk[0][1]!=="正常").length;
+  $("apiSum").innerHTML=`<span class="tag t-info">${out.length} 筆，三種格式 → 一種</span><span class="tag t-warn">${n} 筆需人工確認</span><span class="tag t-bad">避免溢收 NT$ ${fmt(dup)}</span><span class="tag t-ok">應收合計 NT$ ${fmt(tot-dup)}</span>`;
+  $("apiOut").style.display="block"}
+$("apiRun").onclick=runApi;$("apiReset").onclick=()=>{$("apiOut").style.display="none"};apiSrc();
+
+// ---------- CO2 ----------
+const ROUTES=[["TC","DY","台中港 → 大園物流園區"],["TP","TY","台北港 → 桃園貨櫃場"],["KH","TC","高雄 → 台中港"],["XZ","TP","汐止貨櫃場 → 台北港"],["TY","KH","桃園貨櫃場 → 高雄"]];
+$("cRoute").innerHTML=ROUTES.map((r,i)=>`<option value="${i}">${r[2]}（約 ${dist(r[0],r[1])} km）</option>`).join("");
+function runCo2(){const r=ROUTES[+$("cRoute").value],km=dist(r[0],r[1]),n=+$("cBox").value,f=+$("cFuel").value,back=$("cBack").checked;
+  $("cBoxV").textContent=n+" 櫃";$("cFuelV").textContent=f.toFixed(2);
+  const go=km*f*2.68*n,ret=back?0:km*0.30*2.68*n,tot=go+ret;const id="CF-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+String(ri(100,999));
+  $("cReport").innerHTML=`<h3>運輸碳足跡報告（示意）</h3><div class="mut small">報告編號 ${id} · 客戶：示範科技股份有限公司（虛構）</div>
+  <table style="margin-top:8px"><tr><td>路線</td><td>${r[2]}</td></tr><tr><td>櫃數 / 里程</td><td>${n} 櫃 × ${km} km</td></tr>
+  <tr><td>重車段排放</td><td>${fmt(go)} kg CO₂</td></tr><tr><td>空車回程</td><td>${back?'<span class="tag t-ok">已串接回頭任務 · 0</span>':fmt(ret)+" kg CO₂"}</td></tr>
+  <tr><th>合計</th><th>${fmt(tot)} kg CO₂ · 每櫃 ${fmt(tot/n)} kg</th></tr></table>
+  ${!back?`<div class="row"><span class="tag t-info">若回程串接任務，可再減少 ${fmt(ret)} kg（${(ret/tot*100).toFixed(0)}%）</span></div>`:""}
+  <div class="mut small" style="margin-top:8px">系統可在每張單完成時自動產生此報告，附在交貨文件中寄給客戶。</div>`}
+["cRoute","cBox","cFuel","cBack"].forEach(id=>$(id).oninput=runCo2);$("cRoute").onchange=runCo2;runCo2();
+
+// ---------- network ----------
+const NODES={HQ:{n:"台北總部資料中心",x:220,y:40},XZ:{n:"汐止",x:60,y:140},TP:{n:"台北港",x:160,y:150},DY:{n:"大園",x:280,y:150},TY:{n:"桃園",x:380,y:140},TC:{n:"台中港",x:130,y:290},KH:{n:"高雄",x:320,y:290}};
+const down={};const log=m=>{$("netLog").insertAdjacentHTML("afterbegin",`<div><span class="y">${new Date().toTimeString().slice(0,8)}</span> ${m}</div>`)};
+function drawNet(){let h="";for(const k in NODES){if(k==="HQ")continue;const n=NODES[k],H=NODES.HQ,d=down[k];
+  h+=`<line x1="${H.x-6}" y1="${H.y+12}" x2="${n.x-6}" y2="${n.y-12}" stroke="${d?"#c0392b":"#0f2742"}" stroke-width="3" ${d?'stroke-dasharray="3 5"':""}/>`;
+  h+=`<line x1="${H.x+6}" y1="${H.y+12}" x2="${n.x+6}" y2="${n.y-12}" stroke="${d?"#0d8a7d":"#9fd8cf"}" stroke-width="${d?4:2}" stroke-dasharray="7 5"/>`}
+  for(const k in NODES){const n=NODES[k],d=down[k];h+=`<rect x="${n.x-44}" y="${n.y-14}" width="88" height="28" rx="8" fill="${k==="HQ"?"#0f2742":d?"#fff1d6":"#fff"}" stroke="${d?"#c97a00":"#9fb3c8"}"/><text x="${n.x}" y="${n.y+5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${k==="HQ"?"#fff":"#0f2742"}">${k==="HQ"?"總部":n.n}</text>`}
+  h+=`<g font-size="11.5" fill="#5f6f80"><line x1="20" y1="340" x2="44" y2="340" stroke="#0f2742" stroke-width="3"/><text x="50" y="344">專線</text><line x1="100" y1="340" x2="124" y2="340" stroke="#9fd8cf" stroke-width="2" stroke-dasharray="7 5"/><text x="130" y="344">寬頻 / 5G（SD-WAN 加密通道）</text></g>`;
+  $("netSvg").innerHTML=h;
+  $("netBtns").innerHTML=Object.keys(NODES).filter(k=>k!=="HQ").map(k=>`<button class="btn ${down[k]?"":"warn"}" data-k="${k}">${down[k]?"恢復":"中斷"} ${NODES[k].n} 專線</button>`).join("")}
+$("netBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;down[k]=!down[k];
+  if(down[k]){log(`<span style="color:#ff8a80">✗ ${NODES[k].n} 專線中斷</span>`);log(`<span class="c">↻ SD-WAN 偵測到封包遺失，${ri(1,3)} 秒內將 ${NODES[k].n} 流量切換至寬頻/5G 加密通道</span>`);log(`<span class="g">✓ ${NODES[k].n} 計費、閘口、派車系統持續運作；總部網管收到告警並已開立維修單</span>`)}
+  else log(`<span class="g">✓ ${NODES[k].n} 專線恢復，重要流量（計費、櫃場）回到專線，其他流量維持分流</span>`);drawNet()});
+drawNet();log('<span class="g">✓ 6 個據點連線正常；重要流量走專線，備份與一般上網走寬頻</span>');
+// ---------- animated gate & yard ----------
+function makeScene(id){
+  const sv=$("sc"+id),seg=$("sg"+id),cnt=$("sn"+id);
+  const GX=300,STOP=GX-70,LANEY=[150,205],COL=["#d9622b","#2f6fd1","#2e8b6e","#7a4fb5","#c79a1e"];
+  let mode="ai",trucks=[],t0=performance.now(),last=t0,next=0,passed=0,waitSum=0,full=false,flash=[0,0],seq=0,crane=0;
+  seg.onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));passed=0;waitSum=0};
+  // static background
+  let bg=`<rect x="0" y="120" width="820" height="120" fill="#c9d3dd"/>`;
+  LANEY.forEach(y=>bg+=`<line x1="0" y1="${y+12}" x2="820" y2="${y+12}" stroke="#fff" stroke-width="2" stroke-dasharray="14 12" opacity=".8"/>`);
+  bg+=`<rect x="${GX-6}" y="112" width="12" height="128" fill="#0f2742"/><rect x="${GX-40}" y="104" width="80" height="12" rx="3" fill="#0f2742"/><text x="${GX}" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2742">閘口</text>`;
+  // yard stacks
+  for(let c=0;c<5;c++)for(let r=0;r<3;r++)bg+=`<rect x="${560+c*46}" y="${58-r*16}" width="42" height="14" rx="2" fill="${COL[(c*3+r)%5]}" opacity=".9"/>`;
+  bg+=`<text x="528" y="60" text-anchor="end" font-size="12.5" font-weight="700" fill="#0f2742">櫃場堆疊區</text>`;
+  sv.innerHTML=bg+`<g id="dyn${id}"></g>`;
+  const dyn=$("dyn"+id);
+  const rnd6=()=>{const d=String(ri(0,999999)).padStart(6,"0");return "DEMU "+d+" "+iso6346("DEMU"+d)};
+  function spawn(now){
+    const q=LANEY.map((_,l)=>trucks.filter(t=>t.l===l&&!t.done).length),l=q[0]<=q[1]?0:1;
+    const waiting=trucks.filter(t=>t.l===l&&!t.start).length;
+    if(waiting>=6){full=true;return}full=false;
+    trucks.push({l,x:-90,c:COL[ri(0,4)],box:rnd6(),done:false,svc:0,arr:now,start:0,id:seq++})}
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!sv.isConnected)return;
+    if(sv.getBoundingClientRect().width===0||document.hidden){requestAnimationFrame(frame);return}
+    if(now>next){spawn(now);next=now+(-Math.log(1-Math.random()))*1250}
+    const svcT=mode==="ai"?.45:3.4;
+    for(let l=0;l<2;l++){const lane=trucks.filter(t=>t.l===l);let prevX=1e9;
+      for(const t of lane){
+        let target=t.done?900:Math.min(STOP,prevX-96);
+        if(!t.done&&t.x>=STOP-.5){ if(!t.start){t.start=now;if(mode==="ai")flash[l]=now} if((now-t.start)/1000>=svcT){t.done=true;passed++;waitSum+=Math.max(0,(t.start-t.arr)/1000-(STOP+90)/150)}}
+        const sp=t.done?190:150;t.x=Math.min(target,t.x+sp*dt);prevX=t.x}}
+    trucks=trucks.filter(t=>t.x<880);
+    crane=(now/1000)%8;
+    // draw
+    let h="";const cx=560+ (crane<4?crane:8-crane)/4*180, cy=20+Math.abs(Math.sin(now/700))*30;
+    h+=`<rect x="540" y="0" width="6" height="110" fill="#e07a1f"/><rect x="784" y="0" width="6" height="110" fill="#e07a1f"/><rect x="536" y="2" width="258" height="8" fill="#e07a1f"/>`;
+    h+=`<rect x="${cx-8}" y="10" width="16" height="10" fill="#333"/><line x1="${cx}" y1="20" x2="${cx}" y2="${cy}" stroke="#333"/><rect x="${cx-21}" y="${cy}" width="42" height="12" rx="2" fill="#2e8b6e"/>`;
+    for(let l=0;l<2;l++){const y=LANEY[l];
+      const fl=mode==="ai"&&now-flash[l]<380;
+      h+=`<circle cx="${GX}" cy="${y-6}" r="6" fill="${mode==="ai"?"#17c3a5":"#9aa9b9"}"/>`;
+      if(fl)h+=`<path d="M${GX} ${y-6} L${GX-70} ${y+28} L${GX-10} ${y+28}Z" fill="#17c3a5" opacity=".28"/>`;
+      if(mode==="man"){const busy=trucks.find(t=>t.l===l&&t.start&&!t.done);if(busy)h+=`<circle cx="${GX+22}" cy="${y-2}" r="6" fill="#f2c094"/><rect x="${GX+16}" y="${y+4}" width="12" height="16" rx="3" fill="#ff9f1c"/><text x="${GX+34}" y="${y+2}" font-size="11.5" fill="#0f2742">人工核對中…</text>`}}
+    for(const t of trucks){const y=LANEY[t.l];
+      h+=`<g transform="translate(${t.x.toFixed(1)},${y-14})"><rect x="0" y="0" width="58" height="24" rx="2" fill="${t.c}"/>${[10,22,34,46].map(v=>`<line x1="${v}" y1="3" x2="${v}" y2="21" stroke="#fff" stroke-opacity=".35"/>`).join("")}<rect x="60" y="4" width="18" height="20" rx="3" fill="#1c2733"/><rect x="70" y="7" width="7" height="7" fill="#9fd8ff"/><circle cx="12" cy="27" r="4" fill="#222"/><circle cx="46" cy="27" r="4" fill="#222"/><circle cx="70" cy="27" r="4" fill="#222"/></g>`;
+      if(mode==="ai"&&t.start&&now-t.start<1200&&t.x<STOP+130)h+=`<g transform="translate(${GX+10},${y-44})"><rect width="140" height="20" rx="6" fill="#0e1a26"/><text x="7" y="14" font-size="11" fill="#7ee2a8" font-family="ui-monospace,Menlo,Consolas,monospace">${t.box} ✓</text></g>`}
+    const q=trucks.filter(t=>!t.done&&!t.start&&t.x>0).length;
+    if(full)h+=`<text x="10" y="262" font-size="12.5" font-weight="700" fill="#c0392b">⚠ 隊伍已排出閘口外道路</text>`;
+    dyn.innerHTML=h;
+    if(!t0.c||now-t0.c>400){t0.c=now;cnt.innerHTML=`<span>閘口排隊 <b style="color:${q>=6?"#c0392b":"var(--navy)"}">${q}</b> 車</span><span>已通過 <b>${passed}</b> 車</span><span>平均等候 <b>${passed?(waitSum/passed).toFixed(1):"0.0"}</b> 秒（動畫時間）</span><span class="mut">${mode==="ai"?"AI 每車約 0.5 秒":"人工每車約 3.4 秒"}</span>`}
+    requestAnimationFrame(frame)}
+  t0={c:0};requestAnimationFrame(frame)}
+makeScene("A");makeScene("B");
+
+// ---------- shared tab switch ----------
+function go(id){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.s===id));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+
+// ---------- 營運問答 ----------
+let lastDisp=null;
+const _runDisp=runDisp;
+const CUST=[["示範科技（AI 伺服器）","大園物流園區","2 × 40'","預計延後 6 小時；已改排明早第一班拖運"],["範例電子（半導體設備）","桃園貨櫃場","1 × 40'HC","延後 6 小時；倉儲收貨時段已同步調整"],["虛構零售（電商貨）","汐止貨櫃場","3 × 40'","延後 6 小時；客戶同意改為隔日配送"]];
+function hbars(obj,unit,warn){const mx=Math.max(...Object.values(obj),1);return Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+  `<div class="hb"><span>${S[k].n}</span><div class="bar ${v>=warn?"":"old"}"><i style="width:${v/mx*100}%;${v>=warn?"background:#c0392b":""}"></i></div><b>${v}${unit}</b></div>`).join("")}
+const QA=[
+  [/塞|排隊|等候|閘口/,()=>{const k=Object.entries(ov.queue).sort((a,b)=>b[1]-a[1])[0][0];
+    return `目前<b>${S[k].n}</b>最塞：閘口排隊 ${ov.queue[k]} 車，預估等候約 ${Math.round(ov.queue[k]*1.8)} 分鐘。${hbars(ov.queue," 車",10)}<div class="mut small">建議：開放預約車輛走 AI 快速車道，並通知外包車隊錯峰進場。</div>`}],
+  [/堆場|滿|使用率|空間/,()=>{const k=Object.entries(ov.yard).sort((a,b)=>b[1]-a[1])[0][0];
+    return `堆場使用率最高的是<b>${S[k].n}（${ov.yard[k]}%）</b>。${hbars(ov.yard,"%",85)}<div class="mut small">85% 以上標紅：建議把部分空櫃轉往鄰近據點，或提前安排出場。</div>`}],
+  [/延誤|船|影響|客戶/,()=>`台中港虛構船舶 <b>DEMO STAR 延誤 6 小時</b>，影響 3 位客戶、14 趟船邊拖運：<table style="margin-top:6px"><tr><th>客戶</th><th>目的地</th><th>櫃量</th><th>處理</th></tr>${CUST.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table><div class="mut small">系統已釋出 5 台拖車支援桃園，並推播新的預計到達時間給客戶。</div>`],
+  [/空車|派車|拖車|車隊|油/,()=>{if(!lastDisp){_runDisp();}const r=lastDisp;
+    return r?`今天（模擬）${r.jobs} 趟任務：各區各自調度每趟空駛 <b>${r.pa.toFixed(1)} km</b>，統一智慧調度 <b>${r.pb.toFixed(1)} km</b>（${r.pct>0?"−":"+"}${Math.abs(r.pct).toFixed(0)}%）。<div class="mut small">詳細請看「② 智慧派車」。</div>`:"請先到「② 智慧派車」產生一天的任務。"}],
+  [/重複|帳|計費|對帳|錢/,()=>{runApi();return `中台今天整合北中南 7 筆帳務，找到 <b>1 筆疑似重複計費</b>（桃園，櫃號 DEMU 123456 0 吊櫃費）與 <b>1 筆櫃號檢查碼不符</b>（高雄）。已標記待帳務確認，避免溢收約 NT$ 1,890。<div class="mut small">詳細請看「③ 資料整合中台」。</div>`}],
+  [/碳|排放|ESG|環保/i,()=>{const km=dist("TC","DY");const go_=km*0.40*2.68*2,ret=km*0.30*2.68*2;
+    return `範例：台中港 → 大園 2 櫃，重車段約 <b>${fmt(go_)} kg CO₂</b>；若回程由智慧派車串接任務，可再少 <b>${fmt(ret)} kg</b>（${(ret/(go_+ret)*100).toFixed(0)}%）。<div class="mut small">每張單可自動附上碳足跡報告，詳見「④ 碳足跡報表」。</div>`}],
+  [/網路|斷線|專線|SD-WAN/i,()=>`6 個據點連線${Object.values(down).some(Boolean)?`中有 <b>${Object.keys(down).filter(k=>down[k]).map(k=>NODES[k].n).join("、")}</b> 專線中斷，已自動改走寬頻／5G，作業不受影響。`:"<b>全部正常</b>；重要流量走專線，其他走寬頻。"}<div class="mut small">可到「⑤ 網路架構」模擬斷線。</div>`],
+  [/保養|維修|保修|代檢|車況|巴士|遊覽車/,()=>{const u=VEH.filter(v=>vStat(v).r[0][1]!=="正常");
+    return `目前有 <b>${u.length} 台車</b>需要注意：<table style="margin-top:6px"><tr><th>車號</th><th>車種</th><th>狀況</th></tr>${u.map(v=>`<tr><td class="mono">${v.p}</td><td>${v.t}</td><td>${v.al||vStat(v).r.map(r=>r[1]).join("、")}</td></tr>`).join("")}</table><div class="mut small">可到「⑥ 車隊保修」一鍵排入派車需求最低的日子。</div>`}],
+  [/司機|app|簽收|QR|預約/i,()=>`司機王大明（虛構，KLA-2031）目前：<b>${["待出車","正在預約閘口","持通行證前往閘口","已送達，等待簽收","已完成交貨"][ds]}</b>。<div class="mut small">每一步都即時回傳總部，詳見「⑦ 司機 App」。</div>`],
+  [/總結|今天|摘要|簡報|狀況|營運/,()=>{const qs=Object.values(ov.queue).reduce((a,b)=>a+b),ya=Object.values(ov.yard).reduce((a,b)=>a+b)/6;
+    return `<b>今日營運摘要（示意）</b><ul style="margin:6px 0 0 18px;padding:0"><li>堆場平均使用率 ${ya.toFixed(0)}%；各閘口共排隊 ${qs} 車</li><li>台中港船舶延誤 6 小時，影響 3 位客戶，均已通知</li><li>大園 AI 伺服器貨櫃溫濕度接近上限，倉儲已處理</li><li>帳務中台攔下 1 筆疑似重複計費</li></ul>`}]];
+const SUGG=["今天營運總結","哪個櫃場最塞？","台中港那艘船延誤影響哪些客戶？","今天空車里程多少？","有沒有重複計費？","台中到大園的碳排是多少？","哪些車輛該保養了？","司機現在跑到哪一步？"];
+function ask(q){q=q.trim();if(!q)return;const box=$("qa");box.insertAdjacentHTML("beforeend",`<div class="me">${q.replace(/[<>&]/g,"")}</div>`);
+  const hit=QA.find(([re])=>re.test(q));const a=hit?hit[1]():`這是示範版，目前能回答這幾類問題：閘口排隊、堆場使用率、船舶延誤影響、空車里程、重複計費、碳排、網路狀態、今日總結。<div class="mut small">正式版接上 AI 語言模型後，可用一般口語提問。</div>`;
+  box.insertAdjacentHTML("beforeend",`<div class="ai">${a}</div>`);box.scrollTop=box.scrollHeight}
+$("qChips").innerHTML=SUGG.map(t=>`<button type="button">${t}</button>`).join("");
+$("qChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+$("qForm").addEventListener("submit",e=>{e.preventDefault();ask($("qIn").value);$("qIn").value=""});
+$("qa").innerHTML=`<div class="ai">您好，我可以回答公司今天的營運狀況（示範資料）。請點下方問題，或自己輸入。</div>`;
+
+// ---------- 車隊保修 ----------
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const dAdd=n=>{const d=new Date(TODAY);d.setDate(d.getDate()+n);return d};
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const VEH=[
+ {p:"KLA-2031",t:"曳引車",s:"桃園",km:412300,nx:413500,dk:300,ins:52,al:""},
+ {p:"KLA-2047",t:"曳引車",s:"台中港",km:388900,nx:398000,dk:290,ins:18,al:""},
+ {p:"KLB-1185",t:"曳引車",s:"高雄",km:286400,nx:290000,dk:320,ins:140,al:"水溫偏高 3 次（近 7 天）"},
+ {p:"KLB-1192",t:"曳引車",s:"汐止",km:301250,nx:310000,dk:260,ins:96,al:""},
+ {p:"KLC-0716",t:"曳引車",s:"台北港",km:502800,nx:503600,dk:280,ins:75,al:""},
+ {p:"KLC-0733",t:"曳引車",s:"大園",km:199500,nx:210000,dk:250,ins:160,al:""},
+ {p:"KLA-2066",t:"曳引車",s:"桃園",km:355700,nx:365000,dk:300,ins:64,al:"煞車來令片磨耗 85%"},
+ {p:"KAB-6021",t:"交通車",s:"桃園",km:238400,nx:245000,dk:180,ins:22,al:""},
+ {p:"KAB-6035",t:"交通車",s:"台中港",km:176900,nx:185000,dk:160,ins:120,al:""},
+ {p:"KAC-3308",t:"遊覽車",s:"台北",km:98200,nx:100000,dk:450,ins:200,al:""},
+ {p:"KAC-3312",t:"遊覽車",s:"台北",km:64500,nx:70000,dk:380,ins:210,al:"電瓶電壓偏低（冷車啟動）"},
+ {p:"KAC-3320",t:"遊覽車",s:"高雄",km:120300,nx:130000,dk:400,ins:95,al:""}];
+const LOAD=[.92,.80,.55,.84,.90],WK="日一二三四五六";let vf="all";const booked={};
+function vStat(v){const days=Math.max(0,Math.round((v.nx-v.km)/v.dk)),r=[];
+  if(v.al)r.push(["t-bad","預測警示"]);if(days<=7)r.push(["t-warn",`保養 ${days} 天內`]);if(v.ins<=30)r.push(["t-warn",`代檢 ${v.ins} 天內`]);if(!r.length)r.push(["t-ok","正常"]);return{days,r}}
+const nBooked=d=>Object.values(booked).filter(b=>+b===+d).length;
+function slotFor(){let best=null;for(let i=1;i<=7;i++){const d=dAdd(i),w=d.getDay();if(!w||w===6)continue;const sc=LOAD[w-1]+nBooked(d)*.12;if(!best||sc<best.sc)best={d,sc}}return best.d}
+function drawFleet(){
+  const L=VEH.filter(v=>vf==="all"||(vf==="truck")===(v.t==="曳引車"));
+  $("fTab").innerHTML=L.map(v=>{const st=vStat(v),need=st.r[0][1]!=="正常",b=booked[v.p];
+    const act=b?`<span class="tag t-ok">✓ 已排 ${md(b)}（週${WK[b.getDay()]}）</span>`:need?`<button class="btn" style="padding:5px 10px;font-size:13px" data-p="${v.p}">排入保修</button>`:'<span class="mut">—</span>';
+    return `<tr><td class="mono">${v.p}</td><td>${v.t}<div class="mut small">${v.s}</div></td><td>${fmt(v.km)} km<div class="mut small">下次 ${fmt(v.nx)}（約 ${st.days} 天）</div></td><td>${md(dAdd(v.ins))}<div class="mut small">${v.ins} 天後</div></td><td>${st.r.map(r=>`<span class="tag ${r[0]}">${r[1]}</span>`).join(" ")}${v.al?`<div class="small dn">${v.al}</div>`:""}</td><td>${act}</td></tr>`}).join("");
+  const need=VEH.filter(v=>vStat(v).r[0][1]!=="normal"&&vStat(v).r[0][1]!=="正常");
+  const k=[["車隊規模（示意）",VEH.length+" 台",`曳引車 ${VEH.filter(v=>v.t==="曳引車").length} · 客車 ${VEH.filter(v=>v.t!=="曳引車").length}`,"up"],["7 天內需保養",VEH.filter(v=>vStat(v).days<=7).length+" 台","依每日里程推算","dn"],["30 天內代檢到期",VEH.filter(v=>v.ins<=30).length+" 台","逾期就不能上路","dn"],["待處理 / 已排程",`${need.filter(v=>!booked[v.p]).length} / ${Object.keys(booked).length}`,`含預測警示 ${VEH.filter(v=>v.al).length} 台`,"up"]];
+  $("fKpi").innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="s ${x[3]}">${x[2]}</div></div>`).join("");
+  let lh="";for(let i=1;i<=7;i++){const d=dAdd(i),w=d.getDay();if(!w||w===6)continue;const l=LOAD[w-1],n=nBooked(d);
+    lh+=`<div class="hb"><span>${md(d)} 週${WK[w]}</span><div class="bar ${l<.7?"":"old"}"><i style="width:${l*100}%"></i></div><b>${Math.round(l*100)}%</b></div>${n?`<div class="mut small" style="margin:-2px 0 4px 96px">已排 ${n} 台進廠</div>`:""}`}
+  $("fLoad").innerHTML=lh}
+$("fTab").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;const v=VEH.find(x=>x.p===b.dataset.p),d=slotFor(),st=vStat(v);booked[v.p]=d;
+  $("fLog").insertAdjacentHTML("afterbegin",`<div><span class="y">${md(d)} 週${WK[d.getDay()]} 14:00</span> <span class="c">${v.p}</span> ${v.t} → ${v.s}保修廠：${v.al||st.r.map(r=>r[1]).join("、")} <span class="g">（派車需求較低的日子，已通知調度改派）</span></div>`);drawFleet()});
+$("fSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vf=b.dataset.f;$("fSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawFleet()});
+$("fLog").innerHTML='<div>按「排入保修」，系統會挑派車需求最低的日子。</div>';drawFleet();
+
+// ---------- 司機 App ----------
+const box6=d=>"DEMU "+d+" "+iso6346("DEMU"+d);
+const DJ=[["06:30","台中港 → 大園物流園區",box6("220871"),"40'HC · AI 伺服器（高價值）"],["13:30","大園物流園區 → 桃園貨櫃場",box6("553107"),"40'GP · 空櫃回送"],["15:30","桃園貨櫃場 → 台北港",box6("781205"),"20'GP · 出口櫃"]];
+const DSLOT=[["07:30","預估排隊 12 分"],["08:00","預估排隊 3 分 · 建議"],["08:30","預估排隊 7 分"]];
+let ds=0,dSl=1,dPh="",dSg=false,dGa="";
+const dlog=m=>$("drvLog").insertAdjacentHTML("afterbegin",`<div><span class="y">${new Date().toTimeString().slice(0,8)}</span> ${m}</div>`);
+function qrSvg(seed){let s=seed%233280;const r=()=>(s=(s*9301+49297)%233280)/233280,N=25;
+  let h=`<svg viewBox="0 0 ${N} ${N}" width="160" height="160" shape-rendering="crispEdges" style="display:block"><rect width="${N}" height="${N}" fill="#fff"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const f=(x<8&&y<8)||(x>=N-8&&y<8)||(x<8&&y>=N-8);if(!f&&r()<.5)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`}
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  return h+fin(0,0)+fin(N-7,0)+fin(0,N-7)+"</svg>"}
+function photoHtml(){const t=new Date().toLocaleString("zh-TW",{hour12:false});
+  const img=dPh==="sim"?`<svg viewBox="0 0 280 150" style="width:100%;display:block;border-radius:10px"><rect width="280" height="150" fill="#cfd9e3"/><rect y="112" width="280" height="38" fill="#9aa9b9"/><rect x="30" y="38" width="220" height="76" fill="#d9622b"/>${[55,80,105,130,155,180,205,230].map(x=>`<line x1="${x}" y1="42" x2="${x}" y2="110" stroke="#fff" stroke-opacity=".35"/>`).join("")}<text x="38" y="58" font-size="11" fill="#fff" font-family="monospace">${box6("220871")}</text></svg>`:`<img src="${dPh}" alt="簽收照片" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px;display:block">`;
+  return `<div style="position:relative">${img}<div style="position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px">${t} · 25.06N 121.20E</div></div>`}
+function sigInit(){const c=$("sig");if(!c)return;const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=Math.max(1,r.width*k);c.height=Math.max(1,r.height*k);
+  const g=c.getContext("2d");g.scale(k,k);g.lineWidth=2.2;g.lineCap="round";g.strokeStyle="#0f2742";let on=false;
+  const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.onpointerdown=e=>{on=true;try{c.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pt(e);g.beginPath();g.moveTo(x,y)};
+  c.onpointermove=e=>{if(!on)return;const[x,y]=pt(e);g.lineTo(x,y);g.stroke();dSg=true};
+  c.onpointerup=c.onpointercancel=()=>{on=false}}
+function drvDraw(){let h="";const j=DJ;
+  if(ds===0)h=`<div class="pb">今日任務 · ${j.length} 趟<small>司機 王大明（虛構）· KLA-2031</small></div><div class="pc">${j.map((x,i)=>`<div class="job"><b>${x[0]}</b> ${x[1]}<div class="mut small mono">${x[2]}</div><div class="mut small">${x[3]}</div>${i===0?'<span class="tag t-info">下一趟</span>':""}</div>`).join("")}<button class="btn" data-a="start">▶ 開始第一趟</button></div>`;
+  else if(ds===1)h=`<div class="pb">任務 #1 · 預約閘口<small>${j[0][1]}</small></div><div class="pc"><div class="job small"><span class="mono">${j[0][2]}</span><br>${j[0][3]}</div><div class="small" style="font-weight:700">選擇台中港櫃場進場時段</div>${DSLOT.map((s,i)=>`<button class="slot ${i===dSl?"on":""}" data-a="slot" data-i="${i}">${s[0]}　<span class="mut small">${s[1]}</span></button>`).join("")}<button class="btn" data-a="book">確認預約</button></div>`;
+  else if(ds===2)h=`<div class="pb">閘口通行證<small>台中港櫃場 · ${DSLOT[dSl][0]}</small></div><div class="pc" style="text-align:center"><div style="display:inline-block;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--line)">${qrSvg(+dGa.slice(3))}</div><div class="mono" style="margin-top:6px">${dGa}</div><div class="mut small" style="margin-top:6px">抵達閘口時攝影機自動辨識車牌與櫃號，免停車；QR 只是備援。</div><div class="mut small">（示意圖樣，不是可掃描的條碼）</div><button class="btn" data-a="gate">✓ 已通過閘口，出發</button></div>`;
+  else if(ds===3)h=`<div class="pb">送達簽收<small>大園物流園區 · 收貨區 B3</small></div><div class="pc"><div class="small" style="font-weight:700">1. 拍照留證</div><div id="ph" style="margin:6px 0">${dPh?photoHtml():""}</div><div class="row" style="margin-top:0"><button class="btn ghost" data-a="snap">📷 拍照（模擬）</button><label class="btn ghost">🖼️ 選照片<input type="file" id="dFile" accept="image/*" hidden></label></div><div class="small" style="font-weight:700;margin-top:12px">2. 收貨人簽名（用手指寫）</div><canvas id="sig"></canvas><div class="row"><button class="btn ghost" data-a="clr">清除簽名</button></div><button class="btn" data-a="done">完成交貨</button><div id="dHint" class="small dn" style="margin-top:6px"></div></div>`;
+  else h=`<div class="pb">交貨完成 ✓<small>${new Date().toTimeString().slice(0,5)} · 大園物流園區</small></div><div class="pc"><div class="job">照片、簽名、時間與 GPS 位置已傳回總部；客戶同時收到到貨通知與碳足跡報告。</div><div class="job" style="border-color:#b9d9d3;background:var(--teal-l)"><b>回頭車建議</b><br>大園物流園區 → 台中港<div class="mono small">${box6("640318")} · 40'HC 出口櫃</div><div class="small">就在本園區，14:10 可裝櫃；接這趟可少空駛約 140 km。</div></div><button class="btn" data-a="back">接回程任務</button><button class="btn ghost" data-a="home">不接，回車隊</button></div>`;
+  $("phone").innerHTML=h;if(ds===3)sigInit()}
+$("phone").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+  if(a==="start"){ds=1;dlog("王大明（KLA-2031）開始任務 #1：台中港 → 大園");drvDraw()}
+  else if(a==="slot"){dSl=+b.dataset.i;drvDraw()}
+  else if(a==="book"){dGa="GA-"+ri(1000,9999);ds=2;dlog(`<span class="c">閘口預約 ${dGa}：台中港櫃場 ${DSLOT[dSl][0]}${dSl===1?"（避開尖峰）":""}</span>`);drvDraw()}
+  else if(a==="gate"){ds=3;dPh="";dSg=false;dlog(`<span class="g">✓ 台中港閘口 AI 辨識通過：KLA-2031 / ${box6("220871")}，停留 9 秒</span>`);dlog('<span class="y">國道 1 號塞車 25 分鐘，新的預計到達時間已推播給大園倉儲與客戶</span>');drvDraw()}
+  else if(a==="snap"){dPh="sim";$("ph").innerHTML=photoHtml()}
+  else if(a==="clr"){dSg=false;sigInit()}
+  else if(a==="done"){if(!dPh||!dSg){$("dHint").textContent="請先拍照，並請收貨人簽名。";return}ds=4;dlog('<span class="g">✓ 交貨完成：照片、簽名、GPS 已存檔，客戶收到通知與碳足跡報告</span>');drvDraw()}
+  else if(a==="back"){dlog('<span class="g">✓ 司機接受回程任務 大園 → 台中港，少空駛約 140 km</span>');ds=0;drvDraw()}
+  else if(a==="home"){dlog("司機選擇空車回車隊（系統記錄原因，供調度參考）");ds=0;drvDraw()}});
+$("phone").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(e.target.id==="dFile"&&f){dPh=URL.createObjectURL(f);$("ph").innerHTML=photoHtml()}});
+dlog("總部收到 KLA-2031 今日 3 趟任務");drvDraw();
+
+// ---------- 3 分鐘導覽 ----------
+const TOUR=[
+  ["ov","早上 8 點，總部一個畫面","北中南 6 個據點的堆場與閘口狀況一眼看完；紅點代表需要注意。點任何據點可看建議處理方式。",()=>{}],
+  ["ov","一只貨櫃的旅程","AI 伺服器貨櫃從台中港卸船、報關、拖運到大園入倉。每一步都自動記錄，塞車時系統主動通知客戶。",()=>{jStep=4;drawJourney()}],
+  ["ask","主管直接用一句話問","不必翻報表：「台中港那艘船延誤影響哪些客戶？」系統立刻列出客戶與處理方式。",()=>{$("qa").innerHTML="";ask("台中港那艘船延誤影響哪些客戶？")}],
+  ["gate","閘口不停車","上方動畫：切換「人工核對」與「AI 辨識」，看隊伍變化。下方曲線是一整天的模擬：灰色人工、綠色 AI。",()=>{runGate();}],
+  ["gate","打錯的櫃號會被攔下","櫃號有 ISO 6346 檢查碼。辨識錯誤或登打錯誤，系統當場發現，轉人工確認。",()=>{for(let i=0;i<5;i++)ocrNext();scrollTo(0,document.body.scrollHeight)}],
+  ["disp","全台車隊統一調度","同樣的任務，北中南各自派車 vs. 統一調度、自動串接回頭車。結果每天不同，所以試點要用真實資料驗證。",()=>runDisp()],
+  ["api","北中南帳務自動對齊","三種格式變成一種，並自動找出重複計費與錯誤櫃號。核心系統完全不用重寫。",()=>runApi()],
+  ["co2","給國際客戶的碳足跡報告","每張單自動算出運輸碳排；回頭車串接後還能再減少。這是爭取歐美大客戶的加分項。",()=>{$("cBack").checked=false;runCo2()}],
+  ["net","據點斷線也不停工","台中港專線中斷，SD-WAN 數秒內改走寬頻／5G，計費、閘口、派車照常運作。",()=>{if(!down.TC){down.TC=true;log(`<span style="color:#ff8a80">✗ 台中港 專線中斷</span>`);log(`<span class="c">↻ 2 秒內將 台中港 流量切換至寬頻/5G 加密通道</span>`);log(`<span class="g">✓ 台中港 計費、閘口、派車系統持續運作</span>`);drawNet()}}],
+  ["fleet","卡車與巴士一起管","曳引車、交通車、遊覽車在同一個畫面：保養、代檢到期與車況警示一目了然，系統把進廠排在派車最少的日子。",()=>{}],
+  ["drv","司機的手機就是工作台","接單、預約閘口、QR 通行、拍照與簽名簽收都在手機上完成，總部即時看到每一步。可以直接點手機畫面試試。",()=>{ds=0;drvDraw()}],
+  ["poc","不必大改，挑一個點試三個月","以上都是「外掛」在現有系統外面，不動核心。建議挑一個據點、一個痛點，三個月用數字說話。",()=>{}]];
+let tI=0;
+function tourShow(){const t=TOUR[tI];go(t[0]);t[3]();$("tStep").textContent=`導覽 ${tI+1} / ${TOUR.length}`;$("tTitle").textContent=t[1];$("tText").textContent=t[2];
+  $("tPrev").style.visibility=tI?"visible":"hidden";$("tNext").textContent=tI===TOUR.length-1?"完成 ✓":"下一步 ▶";$("tour").style.display="block";document.body.style.paddingBottom="170px"}
+function tourEnd(){$("tour").style.display="none";document.body.style.paddingBottom="";go("ov")}
+$("tourBtn").onclick=()=>{tI=0;tourShow()};$("tPrev").onclick=()=>{if(tI>0){tI--;tourShow()}};
+$("tNext").onclick=()=>{if(tI<TOUR.length-1){tI++;tourShow()}else tourEnd()};$("tEnd").onclick=tourEnd;
+{const w=$("welcome");if(location.hash==="#dage")$("wHi").textContent="邱大哥，";
+  $("wGo").onclick=()=>{w.style.display="none";tI=0;tourShow()};
+  $("wSkip").onclick=()=>{w.style.display="none"}}
+</script>
+</body>
+</html>
